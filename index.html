@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Flowsef</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1020; --s1:#161a30; --s2:#20264a; --line:#2d3562; --ink:#f1f3ff; --muted:#a3acd6;
+  --c1:#8b7bff; --c2:#ff6f91; --c3:#2fd4b8; --c4:#ffc857; --dark:#0d1020;
+  --ok:#5fe0a8; --okbg:#133a30; --off:#ff8f84; --offbg:#3d1f26;
+  --head:"Sora","Trebuchet MS",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--c1)}
+:focus-visible{outline:3px solid var(--c4);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1}
+h2{font-size:1.8rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+h3{font-size:1.1rem;font-weight:500;line-height:1.3}
+p{margin:0}
+.muted{color:var(--muted)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(13,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--head);color:var(--ink);text-decoration:none}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
+.logo i{display:block;border-radius:50%}
+.logo i:nth-child(1){background:var(--c1)} .logo i:nth-child(2){background:var(--c2);border-radius:4px}
+.logo i:nth-child(3){background:var(--c4);border-radius:4px} .logo i:nth-child(4){background:var(--c3)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--s2);font-size:.88rem;font-weight:600;white-space:nowrap}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.badge.on{background:var(--okbg);color:var(--ok)} .badge.on::before{background:var(--ok)}
+.badge.off{background:var(--offbg);color:var(--off)} .badge.off::before{background:var(--off)}
+/* hero and shapes */
+.hero{position:relative;padding:64px 0 48px;overflow:hidden}
+.shape{position:absolute;pointer-events:none;z-index:0;animation:drift 7s ease-in-out infinite}
+.s-circle{width:140px;height:140px;border-radius:50%;background:var(--c2);top:-40px;right:6%;--r:0deg}
+.s-ring{width:96px;height:96px;border-radius:50%;border:14px solid var(--c3);left:-30px;bottom:30px;--r:0deg;animation-delay:-2s}
+.s-tri{width:90px;height:80px;background:var(--c4);clip-path:polygon(50% 0,100% 100%,0 100%);right:42%;top:26px;--r:12deg;animation-delay:-4s}
+.s-sq{width:74px;height:74px;border-radius:20px;background:var(--c1);left:46%;bottom:-24px;transform:rotate(18deg);--r:18deg;animation-delay:-1s}
+@keyframes drift{50%{transform:translateY(-14px) rotate(var(--r))}}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:.9rem;color:var(--dark);background:var(--c4);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.lead{font-size:1.15rem;color:var(--muted);margin:18px 0 24px;max-width:44ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--c1);color:var(--c1)}
+.btn.primary{background:var(--c1);color:var(--dark)}
+.btn.pink{border-color:var(--c2);color:var(--c2)} .btn.pink.primary{background:var(--c2);color:var(--dark)}
+.btn.teal{border-color:var(--c3);color:var(--c3)} .btn.teal.primary{background:var(--c3);color:var(--dark)}
+.btn.amber{border-color:var(--c4);color:var(--c4)} .btn.amber.primary{background:var(--c4);color:var(--dark)}
+.btn.disabled{pointer-events:none;opacity:.4}
+.note{color:var(--muted);font-size:.92rem;margin-top:16px}
+.graph{width:100%;max-width:380px;margin-top:26px}
+.graph text{font:600 11px var(--body);fill:var(--dark)}
+.graph .link{stroke:var(--line);stroke-width:3;stroke-dasharray:6 6;fill:none}
+/* chat */
+.chat{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;z-index:1;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.chat header{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:5px solid var(--c3)}
+.chat header strong{font-family:var(--head);font-weight:500}
+.chat header span{color:var(--muted);font-size:.85rem}
+#msgs{padding:16px;height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:var(--c1);color:var(--dark);border-bottom-right-radius:4px;font-weight:500}
+.bot{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.chip{font:inherit;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:nth-child(1):hover{border-color:var(--c3);color:var(--c3)} .chip:nth-child(2):hover{border-color:var(--c2);color:var(--c2)} .chip:nth-child(3):hover{border-color:var(--c4);color:var(--c4)}
+#ask{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
+#q{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#q::placeholder{color:var(--muted)}
+#ask button{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:12px;background:var(--c3);color:var(--dark);cursor:pointer}
+#ask button:disabled{opacity:.5;cursor:wait}
+/* sections */
+section.block{padding:52px 0}
+.mark{display:inline-block;width:46px;height:8px;border-radius:8px;background:var(--c2);margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{color:var(--muted);flex:1}
+.card .btn{align-self:flex-start}
+.ico{width:46px;height:46px;margin-bottom:4px}
+.card:nth-child(1) .ico{background:var(--c3);border-radius:50%}
+.card:nth-child(2) .ico{background:var(--c2);border-radius:14px;transform:rotate(12deg)}
+.card:nth-child(3) .ico{background:var(--c4);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.card:nth-child(1){border-top:5px solid var(--c3)} .card:nth-child(2){border-top:5px solid var(--c2)} .card:nth-child(3){border-top:5px solid var(--c4)}
+.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+.flow article{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
+.flow article::after{content:"";position:absolute;right:-22px;bottom:-22px;width:80px;height:80px;border-radius:50%;opacity:.18;background:var(--c1)}
+.flow article:nth-child(2)::after{background:var(--c2);border-radius:20px}
+.flow article:nth-child(3)::after{background:var(--c4)}
+.flow article:nth-child(4)::after{background:var(--c3);border-radius:20px}
+.flow ol{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.flow li{margin:5px 0}
+.tag{display:inline-block;font-size:.82rem;font-weight:700;color:var(--dark);background:var(--c1);padding:3px 11px;border-radius:8px;margin-bottom:10px}
+.flow article:nth-child(2) .tag{background:var(--c2)} .flow article:nth-child(3) .tag{background:var(--c4)}
+.flow article:nth-child(4) .tag{background:var(--c3)} .flow article:nth-child(5) .tag{background:var(--c2)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+footer{padding:30px 0 56px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+@media (max-width:860px){.hero{padding-top:36px}.hero .grid,.cards,.flow{grid-template-columns:1fr}#msgs{height:310px}.s-tri,.s-sq{display:none}.s-circle{width:90px;height:90px;right:-20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shape{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-name>Flowsef</span></a>
+  <span class="badge" id="status" role="status">Checking…</span>
+</div></div>
+
+<main id="top">
+<section class="hero">
+  <span class="shape s-circle" aria-hidden="true"></span>
+  <span class="shape s-ring" aria-hidden="true"></span>
+  <span class="shape s-tri" aria-hidden="true"></span>
+  <span class="shape s-sq" aria-hidden="true"></span>
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">HR automation by <span data-owner>Youssef</span></span>
+      <h1 data-name>Flowsef</h1>
+      <p class="lead">Ask HR a policy question, get a coaching report for the job you want, or apply with your CV. Everything on this page runs on live n8n workflows.</p>
+      <div class="btns">
+        <a class="btn primary" href="#try">Ask HR now</a>
+        <a class="btn pink" href="#how">How it works</a>
+      </div>
+      <svg class="graph" viewBox="0 0 380 100" role="img" aria-label="A form leads to AI screening, then an email">
+        <path class="link" d="M70 50 H150 M230 50 H310"/>
+        <rect x="6" y="26" width="64" height="48" rx="14" fill="#8b7bff"/><text x="38" y="55" text-anchor="middle">Form</text>
+        <circle cx="190" cy="50" r="30" fill="#ff6f91"/><text x="190" y="54" text-anchor="middle">AI</text>
+        <rect x="310" y="26" width="64" height="48" rx="14" fill="#2fd4b8"/><text x="342" y="55" text-anchor="middle">Email</text>
+      </svg>
+      <p class="note">If the badge says Offline, the host computer is switched off. Come back later.</p>
+    </div>
+
+    <div class="chat" id="try" aria-label="HR policy assistant">
+      <header><strong>HR policy assistant</strong><span>Answers only from company policies</span></header>
+      <div id="msgs" aria-live="polite"></div>
+      <div class="chips">
+        <button class="chip" type="button">How many annual leave days do I get?</button>
+        <button class="chip" type="button">How many sick days per year?</button>
+        <button class="chip" type="button">Can I work remotely?</button>
+      </div>
+      <form id="ask"><input id="q" placeholder="Ask about leave, hours, benefits…" aria-label="Your question" required autocomplete="off"><button id="send">Ask</button></form>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <span class="mark"></span>
+    <h2>Choose what you want to do</h2>
+    <p class="muted">Each option opens a real form or chat connected to the workflows below.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="ico" aria-hidden="true"></span>
+        <h3>Ask HR</h3>
+        <p>Get answers about leave, sick days, working hours and benefits. The assistant names the policy it used.</p>
+        <a class="btn teal" href="#try">Open the chat</a>
+      </div>
+      <div class="card">
+        <span class="ico" aria-hidden="true"></span>
+        <h3>Get coached</h3>
+        <p>Upload your CV and paste a job post. You receive a coaching report by email with CV tips and interview prep.</p>
+        <a class="btn pink primary" id="coachLink" target="_blank" rel="noopener">Get a coaching report</a>
+      </div>
+      <div class="card">
+        <span class="ico" aria-hidden="true"></span>
+        <h3>Apply for a job</h3>
+        <p>Send your details and a PDF CV. The application is saved, screened by AI, and you get a reply by email.</p>
+        <a class="btn amber primary" id="applyLink" target="_blank" rel="noopener">Apply for a job</a>
+      </div>
+    </div>
+    <p class="note">The first time, a free ngrok warning page may appear. Select Visit Site to continue.</p>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <span class="mark" style="background:var(--c3)"></span>
+    <h2>How it works</h2>
+    <p class="muted">Five n8n workflows, each with one job.</p>
+    <div class="flow">
+      <article>
+        <span class="tag">Form</span>
+        <h3>Recruitment 1: Intake</h3>
+        <ol>
+          <li>The candidate submits the form with a PDF CV.</li>
+          <li>The data is validated and duplicate applications are blocked.</li>
+          <li>The CV is saved to Google Drive and the application is logged in a sheet.</li>
+        </ol>
+      </article>
+      <article>
+        <span class="tag">Every hour</span>
+        <h3>Recruitment 2: AI screening</h3>
+        <ol>
+          <li>New applications are read from the sheet.</li>
+          <li>AI extracts the CV text and scores the candidate.</li>
+          <li>The candidate gets an invite or a polite decline by email, and the status is updated.</li>
+        </ol>
+      </article>
+      <article>
+        <span class="tag">On error</span>
+        <h3>Recruitment 3: Error handler</h3>
+        <ol>
+          <li>Any workflow failure is logged in an error sheet.</li>
+          <li>An alert email goes to the owner.</li>
+        </ol>
+      </article>
+      <article>
+        <span class="tag">Chat</span>
+        <h3>HR assistant and Policy Loader</h3>
+        <ol>
+          <li>Policy files in Google Drive are loaded into a knowledge base when n8n starts and every morning.</li>
+          <li>The assistant searches the policies and answers with the source.</li>
+          <li>If the policies don’t cover a topic, it points to HR.</li>
+        </ol>
+      </article>
+      <article>
+        <span class="tag">Form</span>
+        <h3>Job Application Coach</h3>
+        <ol>
+          <li>The CV is read against the job post.</li>
+          <li>Specialist AI agents write CV tips, a cover letter and interview questions.</li>
+          <li>The report arrives by email.</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <span class="mark" style="background:var(--c4)"></span>
+    <h2>Download the workflows</h2>
+    <p class="muted">Cleaned n8n files with no personal IDs. Import them into your own n8n and connect your credentials.</p>
+    <div class="dl">
+      <a class="btn" href="workflows/recruitment-1-intake.json" download>Recruitment 1</a>
+      <a class="btn pink" href="workflows/recruitment-2-screening.json" download>Recruitment 2</a>
+      <a class="btn amber" href="workflows/recruitment-3-error-handler.json" download>Recruitment 3</a>
+      <a class="btn teal" href="workflows/rag-chat.json" download>HR chat</a>
+      <a class="btn" href="workflows/policy-loader.json" download>Policy Loader</a>
+      <a class="btn pink" href="workflows/job-application-coach.json" download>Job Coach</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span data-name>Flowsef</span> is a portfolio project by <span data-owner>Youssef</span>, built with n8n, Google Workspace, Groq and Gemini.</div></footer>
+
+<script>
+// Change the project name and your name here. They update the title, top bar, headline and footer.
+const SITE_NAME = "Flowsef";
+const OWNER = "Youssef";
+
+const CONFIG = {
+  n8nBase: "https://revolving-cleft-emerald.ngrok-free.dev",
+  chat: "/webhook/5cf28b3c-665f-4406-9933-256833d1da1c/chat",
+  applyForm: "/form/72a92bee-69e8-4c28-b07f-330b342a6745",
+  coachForm: "/form/5e91ae14-2a34-4ecf-8337-8b0bfd26c637"
+};
+const $ = s => document.querySelector(s);
+const sessionId = crypto.randomUUID();
+const HEADERS = { "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" };
+
+document.title = SITE_NAME;
+document.querySelectorAll("[data-name]").forEach(el => el.textContent = SITE_NAME);
+document.querySelectorAll("[data-owner]").forEach(el => el.textContent = OWNER);
+$("#applyLink").href = CONFIG.n8nBase + CONFIG.applyForm;
+$("#coachLink").href = CONFIG.n8nBase + CONFIG.coachForm;
+
+function setStatus(online) {
+  $("#status").textContent = online ? "Online" : "Offline, try again later";
+  $("#status").className = "badge " + (online ? "on" : "off");
+  document.querySelectorAll("#applyLink, #coachLink").forEach(a => a.classList.toggle("disabled", !online));
+}
+
+// Any answer from the chat webhook means n8n and ngrok are both running.
+// When either is off, ngrok’s error page has no CORS headers, so fetch fails.
+async function checkStatus() {
+  try {
+    await fetch(CONFIG.n8nBase + CONFIG.chat, { method: "POST", headers: HEADERS,
+      body: JSON.stringify({ action: "loadPreviousSession", sessionId }) });
+    setStatus(true);
+  } catch (err) { setStatus(false); }
+}
+checkStatus();
+setInterval(checkStatus, 60000);
+
+function add(cls, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  $("#msgs").append(d);
+  $("#msgs").scrollTop = $("#msgs").scrollHeight;
+  return d;
+}
+add("bot", "Hi! Ask me about annual leave, sick days, working hours, remote work or benefits.");
+
+async function ask(q) {
+  add("me", q);
+  const bot = add("bot", "Searching the policies…");
+  $("#send").disabled = true;
+  try {
+    const r = await fetch(CONFIG.n8nBase + CONFIG.chat, { method: "POST", headers: HEADERS,
+      body: JSON.stringify({ action: "sendMessage", sessionId, chatInput: q }) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const data = await r.json();
+    bot.textContent = data.output || "No answer came back. Please try again.";
+    setStatus(true);
+  } catch (err) {
+    bot.textContent = "The HR assistant is offline right now. Please try again later.";
+    setStatus(false);
+  }
+  $("#send").disabled = false;
+}
+
+$("#ask").onsubmit = e => {
+  e.preventDefault();
+  const q = $("#q").value.trim();
+  if (!q) return;
+  $("#q").value = "";
+  ask(q);
+};
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
+</script>
+</body>
+</html>
