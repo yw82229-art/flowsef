@@ -5,331 +5,288 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Flowsef</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="An HR system that runs itself: AI CV screening, policy chatbot and job coaching, built as real n8n workflows you can download.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%238b5cf6%27/%3E%3Cpath d=%27M8 22l5-12 4 8 3-5 4 9%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0d1020; --s1:#161a30; --s2:#20264a; --line:#2d3562; --ink:#f1f3ff; --muted:#a3acd6;
-  --c1:#8b7bff; --c2:#ff6f91; --c3:#2fd4b8; --c4:#ffc857; --dark:#0d1020;
-  --ok:#5fe0a8; --okbg:#133a30; --off:#ff8f84; --offbg:#3d1f26;
-  --head:"Sora","Trebuchet MS",system-ui,sans-serif;
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden}
-a{color:var(--c1)}
-:focus-visible{outline:3px solid var(--c4);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.1}
-h2{font-size:1.8rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
-h3{font-size:1.1rem;font-weight:500;line-height:1.3}
-p{margin:0}
-.muted{color:var(--muted)}
-/* top bar */
-.bar{position:sticky;top:0;z-index:10;background:rgba(13,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.3rem var(--head);color:var(--ink);text-decoration:none}
-.logo{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:26px;height:26px}
-.logo i{display:block;border-radius:50%}
-.logo i:nth-child(1){background:var(--c1)} .logo i:nth-child(2){background:var(--c2);border-radius:4px}
-.logo i:nth-child(3){background:var(--c4);border-radius:4px} .logo i:nth-child(4){background:var(--c3)}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--s2);font-size:.88rem;font-weight:600;white-space:nowrap}
-.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
-.badge.on{background:var(--okbg);color:var(--ok)} .badge.on::before{background:var(--ok)}
-.badge.off{background:var(--offbg);color:var(--off)} .badge.off::before{background:var(--off)}
-/* hero and shapes */
-.hero{position:relative;padding:64px 0 48px;overflow:hidden}
-.shape{position:absolute;pointer-events:none;z-index:0;animation:drift 7s ease-in-out infinite}
-.s-circle{width:140px;height:140px;border-radius:50%;background:var(--c2);top:-40px;right:6%;--r:0deg}
-.s-ring{width:96px;height:96px;border-radius:50%;border:14px solid var(--c3);left:-30px;bottom:30px;--r:0deg;animation-delay:-2s}
-.s-tri{width:90px;height:80px;background:var(--c4);clip-path:polygon(50% 0,100% 100%,0 100%);right:42%;top:26px;--r:12deg;animation-delay:-4s}
-.s-sq{width:74px;height:74px;border-radius:20px;background:var(--c1);left:46%;bottom:-24px;transform:rotate(18deg);--r:18deg;animation-delay:-1s}
-@keyframes drift{50%{transform:translateY(-14px) rotate(var(--r))}}
-.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
-.eyebrow{display:inline-block;font-weight:700;font-size:.9rem;color:var(--dark);background:var(--c4);padding:4px 12px;border-radius:999px;margin-bottom:16px}
-h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
-.lead{font-size:1.15rem;color:var(--muted);margin:18px 0 24px;max-width:44ch}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--c1);color:var(--c1)}
-.btn.primary{background:var(--c1);color:var(--dark)}
-.btn.pink{border-color:var(--c2);color:var(--c2)} .btn.pink.primary{background:var(--c2);color:var(--dark)}
-.btn.teal{border-color:var(--c3);color:var(--c3)} .btn.teal.primary{background:var(--c3);color:var(--dark)}
-.btn.amber{border-color:var(--c4);color:var(--c4)} .btn.amber.primary{background:var(--c4);color:var(--dark)}
-.btn.disabled{pointer-events:none;opacity:.4}
-.note{color:var(--muted);font-size:.92rem;margin-top:16px}
-.graph{width:100%;max-width:380px;margin-top:26px}
-.graph text{font:600 11px var(--body);fill:var(--dark)}
-.graph .link{stroke:var(--line);stroke-width:3;stroke-dasharray:6 6;fill:none}
-/* chat */
-.chat{background:var(--s1);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;z-index:1;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.chat header{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:5px solid var(--c3)}
-.chat header strong{font-family:var(--head);font-weight:500}
-.chat header span{color:var(--muted);font-size:.85rem}
-#msgs{padding:16px;height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.me{align-self:flex-end;background:var(--c1);color:var(--dark);border-bottom-right-radius:4px;font-weight:500}
-.bot{align-self:flex-start;background:var(--s2);border-bottom-left-radius:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
-.chip{font:inherit;font-size:.86rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.chip:nth-child(1):hover{border-color:var(--c3);color:var(--c3)} .chip:nth-child(2):hover{border-color:var(--c2);color:var(--c2)} .chip:nth-child(3):hover{border-color:var(--c4);color:var(--c4)}
-#ask{display:flex;gap:8px;padding:14px;border-top:1px solid var(--line)}
-#q{flex:1;min-width:0;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-#q::placeholder{color:var(--muted)}
-#ask button{font:inherit;font-weight:700;padding:11px 18px;border:0;border-radius:12px;background:var(--c3);color:var(--dark);cursor:pointer}
-#ask button:disabled{opacity:.5;cursor:wait}
-/* sections */
-section.block{padding:52px 0}
-.mark{display:inline-block;width:46px;height:8px;border-radius:8px;background:var(--c2);margin-bottom:14px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card p{color:var(--muted);flex:1}
-.card .btn{align-self:flex-start}
-.ico{width:46px;height:46px;margin-bottom:4px}
-.card:nth-child(1) .ico{background:var(--c3);border-radius:50%}
-.card:nth-child(2) .ico{background:var(--c2);border-radius:14px;transform:rotate(12deg)}
-.card:nth-child(3) .ico{background:var(--c4);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.card:nth-child(1){border-top:5px solid var(--c3)} .card:nth-child(2){border-top:5px solid var(--c2)} .card:nth-child(3){border-top:5px solid var(--c4)}
-.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
-.flow article{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden}
-.flow article::after{content:"";position:absolute;right:-22px;bottom:-22px;width:80px;height:80px;border-radius:50%;opacity:.18;background:var(--c1)}
-.flow article:nth-child(2)::after{background:var(--c2);border-radius:20px}
-.flow article:nth-child(3)::after{background:var(--c4)}
-.flow article:nth-child(4)::after{background:var(--c3);border-radius:20px}
-.flow ol{margin:12px 0 0;padding-left:20px;color:var(--muted)}
-.flow li{margin:5px 0}
-.tag{display:inline-block;font-size:.82rem;font-weight:700;color:var(--dark);background:var(--c1);padding:3px 11px;border-radius:8px;margin-bottom:10px}
-.flow article:nth-child(2) .tag{background:var(--c2)} .flow article:nth-child(3) .tag{background:var(--c4)}
-.flow article:nth-child(4) .tag{background:var(--c3)} .flow article:nth-child(5) .tag{background:var(--c2)}
-.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-footer{padding:30px 0 56px;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
-@media (max-width:860px){.hero{padding-top:36px}.hero .grid,.cards,.flow{grid-template-columns:1fr}#msgs{height:310px}.s-tri,.s-sq{display:none}.s-circle{width:90px;height:90px;right:-20px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shape{animation:none}}
+:root{--bg:#07070f;--ink:#f4f2ff;--mut:#a8a5c6;--ln:rgba(255,255,255,.1);--g:linear-gradient(120deg,#8b5cf6,#ec4899 55%,#f59e0b);--hd:"Unbounded","Trebuchet MS",sans-serif;--bd:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--bd);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:10px}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/26px 26px}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vw;height:46vw;background:#7c3aed;left:-10vw;top:-12vw}
+.bg i:nth-child(2){width:38vw;height:38vw;background:#db2777;right:-8vw;top:20vh;animation-delay:-6s}
+.bg i:nth-child(3){width:34vw;height:34vw;background:#d97706;left:30vw;bottom:-18vw;animation-delay:-11s;opacity:.3}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.15)}}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.glass{background:rgba(255,255,255,.045);border:1px solid var(--ln);border-radius:22px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.09),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.glass:hover::before{opacity:1}
+.top{position:sticky;top:0;z-index:20;padding:12px 14px 0}
+.bar{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px 10px 8px 16px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.1rem var(--hd)}
+.lg{width:26px;height:26px;border-radius:8px;background:var(--g);box-shadow:0 0 18px #8b5cf6aa}
+nav{display:flex;gap:4px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav button{font:600 .92rem var(--bd);padding:9px 16px;border:0;border-radius:999px;background:transparent;color:var(--mut);cursor:pointer;white-space:nowrap;transition:.25s}
+nav button:hover{color:var(--ink)}nav button[aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 6px 22px #8b5cf655}
+.stat{font:700 .8rem var(--bd);padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.07);white-space:nowrap}
+.stat::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;margin-right:8px}
+.stat.on::before{background:#34d399;animation:pulse 1.8s infinite}.stat.off::before{background:#fb7185}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #34d39988}100%{box-shadow:0 0 0 10px #34d39900}}
+.pg{display:none;padding:56px 0 80px}.pg.on{display:block;animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.1}h3{font-size:1.05rem;margin-bottom:8px}
+.eyebrow{display:inline-block;font:700 .76rem var(--bd);letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border:1px solid var(--ln);border-radius:99px;color:#f9a8d4;background:rgba(236,72,153,.08)}
+h1{font-size:clamp(3rem,10vw,6.6rem);letter-spacing:-.04em;margin:18px 0}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px}
+.lead{font-size:1.12rem;color:var(--mut);max-width:54ch}.mut{color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.btn{display:inline-flex;gap:8px;align-items:center;font:700 .95rem var(--bd);padding:13px 22px;border-radius:14px;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--ink);text-decoration:none;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);border-color:#a78bfa}.btn.p{background:var(--g);border:0;box-shadow:0 10px 30px #8b5cf655}
+.btn[aria-disabled=true],.btn:disabled{opacity:.4;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.art{padding:18px;animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.stats .glass{padding:22px}.stats b{display:block;font:700 2.6rem var(--hd)}
+.mq{overflow:hidden;margin:56px calc(50% - 50vw) 0;border-block:1px solid var(--ln);padding:14px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:sl 30s linear infinite;font:700 1.05rem var(--hd);color:var(--mut)}
+@keyframes sl{to{transform:translateX(-50%)}}
+.cv{position:relative}.cv svg{position:absolute;inset:0;pointer-events:none}
+.ed{fill:none;stroke:rgba(255,255,255,.3);stroke-width:2;stroke-dasharray:6 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-14}}
+.nd{position:absolute;width:140px;height:48px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:12px;background:#12112a;border:1.5px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent);font:600 .76rem/1.2 var(--bd);transition:.2s}
+.nd:hover{transform:scale(1.07);z-index:2}.nd i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)}
+.scr{overflow:auto;padding:18px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid var(--ln)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs button{font:600 .88rem var(--bd);padding:9px 16px;border-radius:99px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--mut);cursor:pointer;transition:.25s}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff;border:0}
+.wc{padding:24px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+.pill{font:600 .8rem var(--bd);padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.07)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:14px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.live{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:26px}
+.chat{display:flex;flex-direction:column;min-height:540px}
+.chat header{padding:16px 20px;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chat header b{font:700 1rem var(--hd)}#msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;max-height:420px}
+.m{max-width:86%;padding:11px 15px;border-radius:18px;overflow-wrap:anywhere;animation:rise .35s both}
+.me{align-self:flex-end;background:var(--g);border-bottom-right-radius:4px}.bot{align-self:flex-start;background:rgba(255,255,255,.08);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 14px}
+.chip{font:500 .85rem var(--bd);padding:7px 13px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}.chip:hover{border-color:#ec4899;color:#f9a8d4}
+#ask{display:flex;gap:8px;padding:14px;border-top:1px solid var(--ln)}
+#q{flex:1;min-width:0;font:inherit;padding:12px 16px;border-radius:14px;border:1px solid var(--ln);background:rgba(0,0,0,.3);color:var(--ink)}
+.side{display:grid;gap:18px;align-content:start}.card{padding:24px}.card p{color:var(--mut);margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.tk{padding:20px;text-align:center;font:700 .95rem var(--hd);transition:.25s}.tk:hover{transform:translateY(-6px) rotate(-1deg)}.tk small{display:block;font:400 .8rem var(--bd);color:var(--mut);margin-top:6px}
+.num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g);font:700 1rem var(--hd);margin-bottom:12px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--ln);padding:28px 0 48px;color:var(--mut);font-size:.9rem}
+@media(max-width:860px){.hero,.live,.g3,.g4{grid-template-columns:1fr 1fr}.hero,.live{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.stat{display:none}.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.stats{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.sec{margin-top:76px}.sec>h2{margin-top:14px}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--g);font-size:1.3rem;margin-bottom:14px;box-shadow:0 8px 24px #8b5cf655}
+.card .btn{margin-top:4px}.card h3{margin-top:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:26px}
+.rule{padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.rule i{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(52,211,153,.16);color:#34d399;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
+.rule b{display:block;font:700 .92rem var(--hd);margin-bottom:5px}.rule span{color:var(--mut);font-size:.92rem;display:block}
+.info{display:grid;gap:12px;margin-top:18px}.info div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.info small{font:700 .72rem var(--bd);letter-spacing:.12em;text-transform:uppercase;color:#f9a8d4;min-width:112px}
+.pill.cr{background:rgba(139,92,246,.2)}.pill.rp{background:rgba(245,158,11,.16);color:#fcd34d}
+.tip{margin-top:16px;padding:12px 16px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);font-size:.92rem;color:#c7f5e3}
+.imp{padding:26px;margin-top:22px}.imp ol{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;counter-reset:s}
+.imp li{counter-increment:s;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--ln);font-size:.93rem}
+.imp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--g);font:700 .9rem var(--hd);margin-bottom:10px}
+code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09);padding:2px 6px;border-radius:6px}
+.ok{color:#34d399}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="top"><div class="bar glass">
+  <a class="logo" href="#" data-go="home"><span class="lg"></span><span data-name>Flowsef</span></a>
+  <nav id="nav" role="tablist"></nav>
+  <span class="stat" id="status" role="status">Checking…</span>
+</div></header>
 
-<div class="bar"><div class="wrap">
-  <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-name>Flowsef</span></a>
-  <span class="badge" id="status" role="status">Checking…</span>
-</div></div>
-
-<main id="top">
-<section class="hero">
-  <span class="shape s-circle" aria-hidden="true"></span>
-  <span class="shape s-ring" aria-hidden="true"></span>
-  <span class="shape s-tri" aria-hidden="true"></span>
-  <span class="shape s-sq" aria-hidden="true"></span>
-  <div class="wrap grid">
+<main class="wrap">
+<section class="pg" id="home">
+  <div class="hero">
     <div>
       <span class="eyebrow">HR automation by <span data-owner>Youssef</span></span>
-      <h1 data-name>Flowsef</h1>
-      <p class="lead">Ask HR a policy question, get a coaching report for the job you want, or apply with your CV. Everything on this page runs on live n8n workflows.</p>
-      <div class="btns">
-        <a class="btn primary" href="#try">Ask HR now</a>
-        <a class="btn pink" href="#how">How it works</a>
-      </div>
-      <svg class="graph" viewBox="0 0 380 100" role="img" aria-label="A form leads to AI screening, then an email">
-        <path class="link" d="M70 50 H150 M230 50 H310"/>
-        <rect x="6" y="26" width="64" height="48" rx="14" fill="#8b7bff"/><text x="38" y="55" text-anchor="middle">Form</text>
-        <circle cx="190" cy="50" r="30" fill="#ff6f91"/><text x="190" y="54" text-anchor="middle">AI</text>
-        <rect x="310" y="26" width="64" height="48" rx="14" fill="#2fd4b8"/><text x="342" y="55" text-anchor="middle">Email</text>
-      </svg>
-      <p class="note">If the badge says Offline, the host computer is switched off. Come back later.</p>
+      <h1 class="gt" data-name>Flowsef</h1>
+      <p class="lead">An HR system that runs itself. Candidates apply, AI screens their CVs, and employees get instant policy answers. Every action on this site is a real n8n workflow.</p>
+      <div class="row"><button class="btn p" data-go="live">Try it live</button><button class="btn" data-go="workflows">See the workflows</button></div>
     </div>
+    <div class="art glass" id="art" aria-hidden="true"></div>
+  </div>
+  <div class="stats">
+    <div class="glass rv"><b data-n="6">0</b><span class="mut">n8n workflows</span></div>
+    <div class="glass rv"><b data-n="3">0</b><span class="mut">live entry points</span></div>
+    <div class="glass rv"><b data-n="2">0</b><span class="mut">AI providers (Gemini, Groq)</span></div>
+    <div class="glass rv"><b>$0</b><span class="mut">to run it</span></div>
+  </div>
 
-    <div class="chat" id="try" aria-label="HR policy assistant">
-      <header><strong>HR policy assistant</strong><span>Answers only from company policies</span></header>
+  <div class="sec">
+    <span class="eyebrow">Start here</span><h2>Try it in one minute</h2>
+    <div class="g3">
+      <div class="card glass rv"><span class="ico">💬</span><h3>Ask the HR bot</h3><p>Ask about leave, sick days or remote work. It answers only from the policy files and names the source.</p><button class="btn p" data-go="live">Open the chat</button></div>
+      <div class="card glass rv"><span class="ico">📄</span><h3>Apply as a candidate</h3><p>Upload a PDF CV. It is checked, saved and scored by AI, then you get an email decision.</p><a class="btn p lnkApply" target="_blank" rel="noopener">Open the form</a></div>
+      <div class="card glass rv"><span class="ico">🧭</span><h3>Get your CV coached</h3><p>Paste a job post with your CV. Three AI agents send you a match report, a cover letter and interview prep.</p><a class="btn p lnkCoach" target="_blank" rel="noopener">Get a report</a></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <span class="eyebrow">The rules it follows</span><h2>Decisions you can trust</h2>
+    <div class="rules">
+      <div class="rule glass rv"><i>✓</i><div><b>Real PDFs only</b><span>The file must be a genuine PDF under 5 MB, not a renamed document.</span></div></div>
+      <div class="rule glass rv"><i>✓</i><div><b>One application per email</b><span>Duplicates are blocked before anything is saved.</span></div></div>
+      <div class="rule glass rv"><i>✓</i><div><b>Scored out of 100</b><span>70+ gets an interview invite, 40 to 69 goes to HR for review, below 40 gets a kind decline with feedback.</span></div></div>
+      <div class="rule glass rv"><i>✓</i><div><b>Scanned CVs still work</b><span>If a PDF has no readable text, Gemini reads it with OCR.</span></div></div>
+      <div class="rule glass rv"><i>✓</i><div><b>Answers cite their source</b><span>The HR bot never answers from general knowledge. No source, no answer.</span></div></div>
+      <div class="rule glass rv"><i>✓</i><div><b>Failures never hide</b><span>Critical errors email once per hour per problem, a digest arrives at 8 AM, and a stuck queue is checked every 2 hours.</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="glass card rv" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:1.25rem">Want to build your own?</h3><p style="margin:0">Download any of the 6 workflows. Credentials and private IDs are already removed.</p></div><button class="btn p" data-go="workflows">Get the workflows</button></div></div>
+  <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+</section>
+
+<section class="pg" id="live">
+  <span class="eyebrow">Live demo</span><h2 style="margin-top:14px">Talk to the real system</h2>
+  <p class="lead">The chat and the forms call my n8n directly. If the badge above says Offline, the host computer is switched off.</p>
+  <div class="live">
+    <div class="chat glass">
+      <header><b>HR policy assistant</b><span class="mut" style="font-size:.82rem">Answers only from policies</span></header>
       <div id="msgs" aria-live="polite"></div>
-      <div class="chips">
-        <button class="chip" type="button">How many annual leave days do I get?</button>
-        <button class="chip" type="button">How many sick days per year?</button>
-        <button class="chip" type="button">Can I work remotely?</button>
-      </div>
-      <form id="ask"><input id="q" placeholder="Ask about leave, hours, benefits…" aria-label="Your question" required autocomplete="off"><button id="send">Ask</button></form>
+      <div class="chips"><button class="chip">How many annual leave days do I get?</button><button class="chip">How many sick days per year?</button><button class="chip">Can I work remotely?</button></div>
+      <form id="ask"><input id="q" placeholder="Ask about leave, hours, benefits…" aria-label="Your question" required autocomplete="off"><button class="btn p" id="send">Ask</button></form>
+    </div>
+    <div class="side">
+      <div class="card glass"><h3>Apply for a job</h3><p>Upload a PDF CV. It is validated, saved, scored by AI, and you get an email reply.</p><a class="btn p" id="applyLink" target="_blank" rel="noopener">Open the form</a></div>
+      <div class="card glass"><h3>Get coached</h3><p>Send your CV and a job post. Three AI agents write a coaching report to your inbox.</p><a class="btn p" id="coachLink" target="_blank" rel="noopener">Get a report</a></div>
+      <p class="mut" style="font-size:.85rem">The first visit may show a free ngrok warning page. Select Visit Site.</p>
     </div>
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap">
-    <span class="mark"></span>
-    <h2>Choose what you want to do</h2>
-    <p class="muted">Each option opens a real form or chat connected to the workflows below.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="ico" aria-hidden="true"></span>
-        <h3>Ask HR</h3>
-        <p>Get answers about leave, sick days, working hours and benefits. The assistant names the policy it used.</p>
-        <a class="btn teal" href="#try">Open the chat</a>
-      </div>
-      <div class="card">
-        <span class="ico" aria-hidden="true"></span>
-        <h3>Get coached</h3>
-        <p>Upload your CV and paste a job post. You receive a coaching report by email with CV tips and interview prep.</p>
-        <a class="btn pink primary" id="coachLink" target="_blank" rel="noopener">Get a coaching report</a>
-      </div>
-      <div class="card">
-        <span class="ico" aria-hidden="true"></span>
-        <h3>Apply for a job</h3>
-        <p>Send your details and a PDF CV. The application is saved, screened by AI, and you get a reply by email.</p>
-        <a class="btn amber primary" id="applyLink" target="_blank" rel="noopener">Apply for a job</a>
-      </div>
-    </div>
-    <p class="note">The first time, a free ngrok warning page may appear. Select Visit Site to continue.</p>
+<section class="pg" id="workflows">
+  <span class="eyebrow">Under the hood</span><h2 style="margin-top:14px">The workflows, as they run</h2>
+  <p class="lead">Pick a workflow to see its flow. Download the JSON and import it straight into your own n8n.</p>
+  <div class="tabs" id="wtabs" role="tablist"></div>
+  <div class="wc glass" id="wv"></div>
+  <div class="imp glass rv"><h3 style="font-size:1.25rem">Import in 60 seconds</h3>
+    <p class="mut" style="margin:6px 0 0">Every file is cleaned: no keys, tokens, credentials, personal emails or private IDs.</p>
+    <ol>
+      <li><b>Download</b> the JSON, or press Copy JSON.</li>
+      <li>In n8n choose <b>Import from file</b>, or paste it on an empty canvas.</li>
+      <li><b>Reconnect credentials</b> on every node that shows a red warning.</li>
+      <li>Replace each <code>YOUR_…</code> placeholder with your own value, then <b>Publish</b>.</li>
+    </ol></div>
+</section>
+
+<section class="pg" id="how">
+  <span class="eyebrow">How it works</span><h2 style="margin-top:14px">From a click to an answer</h2>
+  <p class="lead">Visitors never touch my computer directly. A free ngrok tunnel carries each request to n8n, which talks to Google and the AI models.</p>
+  <div class="glass scr" style="margin-top:26px" id="arch"></div>
+  <div class="g3">
+    <div class="card glass rv"><span class="num">1</span><h3>Apply</h3><p>The form is validated and de-duplicated. The CV goes to Drive, the row to a sheet.</p></div>
+    <div class="card glass rv"><span class="num">2</span><h3>Screen</h3><p>Every hour AI reads each CV, scores it, and emails an invite, a review request or a polite decline.</p></div>
+    <div class="card glass rv"><span class="num">3</span><h3>Answer</h3><p>The assistant searches policy files from Drive and answers with the source. Failures alert me by email.</p></div>
   </div>
 </section>
 
-<section class="block" id="how">
-  <div class="wrap">
-    <span class="mark" style="background:var(--c3)"></span>
-    <h2>How it works</h2>
-    <p class="muted">Five n8n workflows, each with one job.</p>
-    <div class="flow">
-      <article>
-        <span class="tag">Form</span>
-        <h3>Recruitment 1: Intake</h3>
-        <ol>
-          <li>The candidate submits the form with a PDF CV.</li>
-          <li>The data is validated and duplicate applications are blocked.</li>
-          <li>The CV is saved to Google Drive and the application is logged in a sheet.</li>
-        </ol>
-      </article>
-      <article>
-        <span class="tag">Every hour</span>
-        <h3>Recruitment 2: AI screening</h3>
-        <ol>
-          <li>New applications are read from the sheet.</li>
-          <li>AI extracts the CV text and scores the candidate.</li>
-          <li>The candidate gets an invite or a polite decline by email, and the status is updated.</li>
-        </ol>
-      </article>
-      <article>
-        <span class="tag">On error</span>
-        <h3>Recruitment 3: Error handler</h3>
-        <ol>
-          <li>Any workflow failure is logged in an error sheet.</li>
-          <li>An alert email goes to the owner.</li>
-        </ol>
-      </article>
-      <article>
-        <span class="tag">Chat</span>
-        <h3>HR assistant and Policy Loader</h3>
-        <ol>
-          <li>Policy files in Google Drive are loaded into a knowledge base when n8n starts and every morning.</li>
-          <li>The assistant searches the policies and answers with the source.</li>
-          <li>If the policies don’t cover a topic, it points to HR.</li>
-        </ol>
-      </article>
-      <article>
-        <span class="tag">Form</span>
-        <h3>Job Application Coach</h3>
-        <ol>
-          <li>The CV is read against the job post.</li>
-          <li>Specialist AI agents write CV tips, a cover letter and interview questions.</li>
-          <li>The report arrives by email.</li>
-        </ol>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <span class="mark" style="background:var(--c4)"></span>
-    <h2>Download the workflows</h2>
-    <p class="muted">Cleaned n8n files with no personal IDs. Import them into your own n8n and connect your credentials.</p>
-    <div class="dl">
-      <a class="btn" href="workflows/recruitment-1-intake.json" download>Recruitment 1</a>
-      <a class="btn pink" href="workflows/recruitment-2-screening.json" download>Recruitment 2</a>
-      <a class="btn amber" href="workflows/recruitment-3-error-handler.json" download>Recruitment 3</a>
-      <a class="btn teal" href="workflows/rag-chat.json" download>HR chat</a>
-      <a class="btn" href="workflows/policy-loader.json" download>Policy Loader</a>
-      <a class="btn pink" href="workflows/job-application-coach.json" download>Job Coach</a>
-    </div>
-  </div>
+<section class="pg" id="stack">
+  <span class="eyebrow">Tech stack</span><h2 style="margin-top:14px">Built with free tools</h2>
+  <div class="g4" id="tk"></div>
 </section>
 </main>
-
-<footer><div class="wrap"><span data-name>Flowsef</span> is a portfolio project by <span data-owner>Youssef</span>, built with n8n, Google Workspace, Groq and Gemini.</div></footer>
+<footer><div class="wrap"><span data-name>Flowsef</span> is a portfolio project by <span data-owner>Youssef</span>. Built with n8n, Google Workspace, Groq and Gemini.</div></footer>
 
 <script>
-// Change the project name and your name here. They update the title, top bar, headline and footer.
-const SITE_NAME = "Flowsef";
-const OWNER = "Youssef";
+const SITE_NAME="Flowsef",OWNER="Youssef";
+const CONFIG={n8nBase:"https://revolving-cleft-emerald.ngrok-free.dev",chat:"/webhook/5cf28b3c-665f-4406-9933-256833d1da1c/chat",applyForm:"/form/72a92bee-69e8-4c28-b07f-330b342a6745",coachForm:"/form/5e91ae14-2a34-4ecf-8337-8b0bfd26c637"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+document.title=SITE_NAME;$$("[data-name]").forEach(e=>e.textContent=SITE_NAME);$$("[data-owner]").forEach(e=>e.textContent=OWNER);
 
-const CONFIG = {
-  n8nBase: "https://revolving-cleft-emerald.ngrok-free.dev",
-  chat: "/webhook/5cf28b3c-665f-4406-9933-256833d1da1c/chat",
-  applyForm: "/form/72a92bee-69e8-4c28-b07f-330b342a6745",
-  coachForm: "/form/5e91ae14-2a34-4ecf-8337-8b0bfd26c637"
-};
-const $ = s => document.querySelector(s);
-const sessionId = crypto.randomUUID();
-const HEADERS = { "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" };
-
-document.title = SITE_NAME;
-document.querySelectorAll("[data-name]").forEach(el => el.textContent = SITE_NAME);
-document.querySelectorAll("[data-owner]").forEach(el => el.textContent = OWNER);
-$("#applyLink").href = CONFIG.n8nBase + CONFIG.applyForm;
-$("#coachLink").href = CONFIG.n8nBase + CONFIG.coachForm;
-
-function setStatus(online) {
-  $("#status").textContent = online ? "Online" : "Offline, try again later";
-  $("#status").className = "badge " + (online ? "on" : "off");
-  document.querySelectorAll("#applyLink, #coachLink").forEach(a => a.classList.toggle("disabled", !online));
+const K={t:"#ff7a59",c:"#ffc857",s:"#34d399",a:"#a78bfa",m:"#fb7185",l:"#2dd4bf",f:"#f472b6",d:"#60a5fa",o:"#94a3b8"};
+const KN={t:"Trigger",c:"Code",s:"Sheets",a:"AI",m:"Email",l:"Logic",f:"Form",d:"Drive",o:"Other"};
+const W=[
+{t:"Recruitment 1 · Intake",f:"recruitment-1-intake.json",d:"Candidates apply with a PDF CV. The form is validated, duplicates are blocked, the CV goes to Drive and the application is logged to a sheet.",
+ n:"ap:Apply form:t:0:1|va:Validate:c:1:1|ok:Valid?:l:2:1|fp:Find previous:s:3:1|cd:Check duplicate:c:4:1|aa:Already applied?:l:5:1|up:Upload CV:d:6:1.4|lg:Log row:s:7:1.4|ty:Thank you:f:8:1.4|ae:Already applied:f:6:0|ve:Show errors:f:3:2.4",
+ e:"ap>va,va>ok,ok>fp,fp>cd,cd>aa,aa>up,up>lg,lg>ty,aa>ae,ok>ve"},
+{t:"Recruitment 2 · AI screening",f:"recruitment-2-screening.json",d:"Every hour it reads new applications, extracts the CV text (with OCR for scans), scores the candidate with AI, then emails an invite, a review request or a decline.",
+ n:"tr:Every hour:t:0:1|gn:Get new rows:s:1:1|lp:Loop:l:2:1|dl:Download CV:d:3:1|ex:Read PDF:c:4:0.3|oc:OCR (Gemini):a:4:1.8|pa:Prepare:c:5:1|pr:Extract profile:a:6:1|sc:Score candidate:a:7:1|dc:Decision:l:8:1|iv:Invite:m:9:0|bo:Flag for HR:m:9:1|de:Decline:m:9:2|sv:Save result:s:10:1|mr:Manual review:m:8:2.6",
+ e:"tr>gn,gn>lp,lp>dl,dl>ex,dl>oc,ex>pa,oc>pa,pa>pr,pr>sc,sc>dc,dc>iv,dc>bo,dc>de,iv>sv,bo>sv,de>sv,sc>mr"},
+{t:"Recruitment 3 · Error handler",f:"recruitment-3-error-handler.json",d:"Logs failures, emails alerts, sends a daily digest and checks that the queue is moving. A simplified view.",
+ n:"et:Error trigger:t:0:1|cl:Classify:c:1:1|lg:Log to sheet:s:2:0.3|al:Email alert:m:2:1.7|sd:Daily digest:t:0:2.8|dm:Send digest:m:1:2.8|qc:Queue check:t:0:3.9|qa:Alert if stuck:m:1:3.9",
+ e:"et>cl,cl>lg,cl>al,sd>dm,qc>qa"},
+{t:"HR chat · RAG assistant",f:"rag-chat.json",d:"A chat trigger feeds an AI agent. It searches the policy documents and answers only from them, with the source.",
+ n:"ct:Chat message:t:0:1|em:Embeddings:a:0:0|vs:Policy search:s:1:0|gm:Gemini model:a:1:2|mem:Memory:o:1:3|ag:AI agent:a:2:1",
+ e:"ct>ag,em>vs,vs>ag,gm>ag,mem>ag"},
+{t:"Policy Loader",f:"policy-loader.json",d:"Loads policy files from Google Drive into the assistant’s knowledge base when n8n starts, every morning, or on demand.",
+ n:"ts:n8n starts:t:0:0|td:Every morning:t:0:1|tm:Run now:t:0:2|lf:List files:d:1:1|dw:Download:d:2:1|sp:Split text:c:2:2.4|em:Embeddings:a:2:3.5|iv:Load memory:s:3:1.9",
+ e:"ts>lf,td>lf,tm>lf,lf>dw,dw>iv,sp>iv,em>iv"},
+{t:"Job Application Coach",f:"job-application-coach.json",d:"Reads a CV against a job post. Three AI agents write the match analysis, a cover letter and interview prep, then it emails the report.",
+ n:"fm:Coach form:t:0:1|an:Read CV:a:1:1|pr:Prepare:c:2:1|cm:CV matcher:a:2:2.3|cl:Cover letter:a:2:3.4|ic:Interview coach:a:2:4.5|cc:Career coach:a:3:1|as:Assemble:c:4:1|hm:To HTML:c:5:1|em:Email report:m:6:1|he:Employer?:l:7:1|pw:Proposal:a:8:0.3|sp:Send:m:9:0.3",
+ e:"fm>an,an>pr,pr>cc,cm>cc,cl>cc,ic>cc,cc>as,as>hm,hm>em,em>he,he>pw,pw>sp"}];
+function draw(n,e){
+  const ns=n.split("|").map(s=>{const[i,l,k,c,r]=s.split(":");return{i,l,k,x:16+c*165,y:12+r*84}}),m=Object.fromEntries(ns.map(a=>[a.i,a]));
+  const w=Math.max(...ns.map(a=>a.x))+156,h=Math.max(...ns.map(a=>a.y))+64;
+  const ed=e.split(",").map((s,j)=>{const[a,b]=s.split(">"),A=m[a],B=m[b],x1=A.x+140,y1=A.y+24,x2=B.x,y2=B.y+24,d=Math.max(40,Math.abs(x2-x1)/2);
+    return `<path class="ed" style="animation-delay:${j*.1}s" d="M${x1} ${y1}C${x1+d} ${y1} ${x2-d} ${y2} ${x2} ${y2}"/>`}).join("");
+  return `<div class="cv" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${ed}</svg>${ns.map(a=>`<div class="nd" style="left:${a.x}px;top:${a.y}px;--c:${K[a.k]}"><i></i>${esc(a.l)}</div>`).join("")}</div>`;
 }
+$("#art").innerHTML=draw("f:Form:f:0:1|a:AI screen:a:1:0|s:Sheet:s:2:1|m:Email:m:3:0","f>a,a>s,s>m");
+$("#arch").innerHTML=draw("v:Visitor:t:0:1|si:GitHub Pages:o:1:1|ng:ngrok tunnel:l:2:1|n8:n8n in Docker:a:3:1|gs:Sheets, Drive, Gmail:s:4:0|ai:Gemini and Groq:a:4:2","v>si,si>ng,ng>n8,n8>gs,n8>ai");
+$("#mq").innerHTML=[..."n8n·Gemini·Groq·Google Sheets·Google Drive·Gmail·Docker·ngrok·GitHub Pages".split("·"),..."n8n·Gemini·Groq·Google Sheets·Google Drive·Gmail·Docker·ngrok·GitHub Pages".split("·")].map(t=>`<span>${t}</span>`).join("");
+$("#tk").innerHTML=[["n8n","Workflow engine"],["Docker","Runs n8n"],["ngrok","Public tunnel"],["Gemini","CV reading and OCR"],["Groq","Fast AI agents"],["Sheets","Applications and logs"],["Drive","CVs and policies"],["Gmail","Candidate emails"]].map(([a,b])=>`<div class="tk glass rv">${a}<small>${b}</small></div>`).join("");
 
-// Any answer from the chat webhook means n8n and ngrok are both running.
-// When either is off, ngrok’s error page has no CORS headers, so fetch fails.
-async function checkStatus() {
-  try {
-    await fetch(CONFIG.n8nBase + CONFIG.chat, { method: "POST", headers: HEADERS,
-      body: JSON.stringify({ action: "loadPreviousSession", sessionId }) });
-    setStatus(true);
-  } catch (err) { setStatus(false); }
+const INFO={
+"recruitment-1-intake.json":{s:"Form submission",c:["Sheets","Drive"],r:["Applications sheet ID","Duplicate-check sheet ID","Drive folder ID"],t:"Start here. The screening workflow reads the rows this one writes."},
+"recruitment-2-screening.json":{s:"Every hour, or run it by hand",c:["Sheets","Drive","Gemini","Groq","Gmail"],r:["Applications sheet ID","HR email","Interview reply email"],t:"Set the error handler as its Error workflow in Settings."},
+"recruitment-3-error-handler.json":{s:"Any failure, 8 AM digest, every 2 hours",c:["Sheets","Gmail"],r:["Error log sheet ID","Applications sheet ID","Admin email"],t:"Pick it under Settings, Error workflow, inside the other workflows."},
+"rag-chat.json":{s:"Public chat",c:["Gemini"],r:["Allowed website origin","HR contact email in the prompt"],t:"The knowledge base lives in memory, so run Policy Loader after every restart."},
+"policy-loader.json":{s:"n8n start, 7 AM, or by hand",c:["Drive","Gemini"],r:["Policy folder ID"],t:"It writes to the memory key HR, the same one the chat reads."},
+"job-application-coach.json":{s:"Form submission",c:["Gemini","Groq","Gmail"],r:["Only your credentials"],t:"The proposal email is sent only when the job post contains an email address."}};
+const info=f=>{const i=INFO[f];return i?`<div class="info"><div><small>Starts with</small><span class="pill">${esc(i.s)}</span></div><div><small>Credentials</small>${i.c.map(x=>`<span class="pill cr">${esc(x)}</span>`).join("")}</div><div><small>Replace</small>${i.r.map(x=>`<span class="pill rp">${esc(x)}</span>`).join("")}</div></div><div class="tip"><b class="ok">Tip.</b> ${esc(i.t)}</div>`:""};
+let cur=0;
+function showW(i){cur=i;const w=W[i],c=w.n.split("|").length;
+  $$("#wtabs button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("#wv").innerHTML=`<h3 style="font-size:1.4rem">${esc(w.t)}</h3><div class="meta"><span class="pill">${c} nodes</span><span class="pill">${esc(w.f)}</span></div><p class="mut" style="max-width:70ch">${esc(w.d)}</p>${info(w.f)}<div class="scr" style="margin-top:18px">${draw(w.n,w.e)}</div>
+  <div class="legend">${Object.keys(K).map(k=>`<span><i style="background:${K[k]}"></i>${KN[k]}</span>`).join("")}</div>
+  <div class="row"><a class="btn p" id="dl" href="workflows/${w.f}" download aria-disabled="true">Download JSON</a><button class="btn" id="cp" disabled>Copy JSON</button><span class="mut" id="dn" style="align-self:center;font-size:.85rem"></span></div>`;
+  fetch("workflows/"+w.f,{method:"HEAD"}).then(r=>{if(!r.ok||cur!==i)throw 0;$("#dl").removeAttribute("aria-disabled");$("#cp").disabled=false;$("#cp").onclick=async()=>{const t=await (await fetch("workflows/"+w.f)).text();await navigator.clipboard.writeText(t);$("#dn").textContent="Copied. Paste it on the n8n canvas."}}).catch(()=>{if(cur===i)$("#dn").textContent="Not uploaded yet. Put the file in the workflows folder."});
 }
-checkStatus();
-setInterval(checkStatus, 60000);
+$("#wtabs").innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}">${esc(w.t.split(" · ")[0]==="Recruitment 1"?"Intake":w.t.split(" · ")[1]||w.t)}</button>`).join("");
+$("#wtabs").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)showW(+b.dataset.w)});
+W[0].t=W[0].t;showW(0);
 
-function add(cls, text) {
-  const d = document.createElement("div");
-  d.className = "msg " + cls;
-  d.textContent = text;
-  $("#msgs").append(d);
-  $("#msgs").scrollTop = $("#msgs").scrollHeight;
-  return d;
-}
-add("bot", "Hi! Ask me about annual leave, sick days, working hours, remote work or benefits.");
+const PG=[["home","Home"],["live","Live Demo"],["workflows","Workflows"],["how","How it works"],["stack","Tech Stack"]];
+$("#nav").innerHTML=PG.map(([k,l])=>`<button role="tab" data-go="${k}">${l}</button>`).join("");
+function go(k){$$(".pg").forEach(s=>s.classList.toggle("on",s.id===k));$$("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===k));scrollTo(0,0);
+  if(k==="home")$$("[data-n]").forEach(el=>{const to=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go)}});
+document.addEventListener("pointermove",e=>{const g=e.target.closest(".glass");if(g){const r=g.getBoundingClientRect();g.style.setProperty("--mx",e.clientX-r.left+"px");g.style.setProperty("--my",e.clientY-r.top+"px")}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});$$(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+"ms";io.observe(el)});
 
-async function ask(q) {
-  add("me", q);
-  const bot = add("bot", "Searching the policies…");
-  $("#send").disabled = true;
-  try {
-    const r = await fetch(CONFIG.n8nBase + CONFIG.chat, { method: "POST", headers: HEADERS,
-      body: JSON.stringify({ action: "sendMessage", sessionId, chatInput: q }) });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    const data = await r.json();
-    bot.textContent = data.output || "No answer came back. Please try again.";
-    setStatus(true);
-  } catch (err) {
-    bot.textContent = "The HR assistant is offline right now. Please try again later.";
-    setStatus(false);
-  }
-  $("#send").disabled = false;
-}
-
-$("#ask").onsubmit = e => {
-  e.preventDefault();
-  const q = $("#q").value.trim();
-  if (!q) return;
-  $("#q").value = "";
-  ask(q);
-};
-document.querySelectorAll(".chip").forEach(c => c.onclick = () => ask(c.textContent));
+const sessionId=crypto.randomUUID(),H={"Content-Type":"application/json","ngrok-skip-browser-warning":"1"};
+$$("#applyLink,.lnkApply").forEach(a=>a.href=CONFIG.n8nBase+CONFIG.applyForm);$$("#coachLink,.lnkCoach").forEach(a=>a.href=CONFIG.n8nBase+CONFIG.coachForm);
+function setStatus(on){$("#status").textContent=on?"Online":"Offline";$("#status").className="stat "+(on?"on":"off");$$("#applyLink,#coachLink,.lnkApply,.lnkCoach").forEach(a=>a.setAttribute("aria-disabled",on?"false":"true"))}
+async function check(){try{await fetch(CONFIG.n8nBase+CONFIG.chat,{method:"POST",headers:H,body:JSON.stringify({action:"loadPreviousSession",sessionId})});setStatus(true)}catch(e){setStatus(false)}}
+check();setInterval(check,60000);
+function add(c,t,html){const d=document.createElement("div");d.className="m "+c;html?d.innerHTML=t:d.textContent=t;$("#msgs").append(d);$("#msgs").scrollTop=1e9;return d}
+add("bot","Hi! Ask me about annual leave, sick days, working hours, remote work or benefits.");
+async function ask(q){add("me",q);const b=add("bot","Searching the policies…");$("#send").disabled=true;
+  try{const r=await fetch(CONFIG.n8nBase+CONFIG.chat,{method:"POST",headers:H,body:JSON.stringify({action:"sendMessage",sessionId,chatInput:q})});if(!r.ok)throw 0;b.innerHTML=md((await r.json()).output||"No answer came back.");setStatus(true)}
+  catch(e){b.textContent="The assistant is offline right now. Please try again later.";setStatus(false)}$("#send").disabled=false}
+$("#ask").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();if(q){$("#q").value="";ask(q)}};
+$$(".chip").forEach(c=>c.onclick=()=>{go("live");ask(c.textContent)});
+go("home");
 </script>
 </body>
 </html>
