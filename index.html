@@ -110,6 +110,7 @@ code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09
 .pk{fill:#fff;filter:drop-shadow(0 0 5px #f9a8d4)}.sec[id]{scroll-margin-top:90px}
 .sec{padding-top:8px;border-top:1px solid var(--ln)}
 @media(prefers-reduced-motion:reduce){.pk{display:none}}
+.jb{font:500 .85rem var(--bd);padding:7px 13px;border-radius:99px;border:1px solid var(--ln);background:transparent;color:var(--ink);cursor:pointer;transition:.2s}.jb:hover{border-color:#ec4899;color:#f9a8d4}
 </style>
 </head>
 <body>
@@ -268,7 +269,7 @@ const info=f=>{const i=INFO[f];return i?`<div class="info"><div><small>Starts wi
 const getJSON=async f=>{if(WF[f])return JSON.stringify(WF[f],null,2);const r=await fetch("workflows/"+f);if(!r.ok)throw 0;return r.text()};
 const card=(w,i)=>`<article class="wf glass rv" id="wf${i}"><div class="wf-h"><span class="wf-n">${i+1}</span><div><h3 style="font-size:1.35rem;margin:0">${esc(w.t)}</h3><div class="meta" style="margin:8px 0 0"><span class="pill">${w.n.split("|").length} nodes</span><span class="pill">${esc(w.f)}</span></div></div></div><p class="mut" style="max-width:70ch;margin:14px 0 0">${esc(w.d)}</p>${info(w.f)}<div class="scr" style="margin-top:18px">${draw(w.n,w.e)}</div><div class="legend">${Object.keys(K).map(k=>`<span><i style="background:${K[k]}"></i>${KN[k]}</span>`).join("")}</div><div class="wf-foot"><button class="btn p" data-dl="${i}">Download JSON</button><button class="btn" data-cp="${i}">Copy JSON</button><span class="mut dn" style="font-size:.85rem"></span></div></article>`;
 $("#wv").innerHTML=W.map(card).join("");
-$("#wtabs").innerHTML=W.map((w,i)=>`<button class="chip" data-w="${i}">${i+1}. ${esc(w.t.replace(/^Recruitment \d · /,""))}</button>`).join("");
+$("#wtabs").innerHTML=W.map((w,i)=>`<button class="jb" data-w="${i}">${i+1}. ${esc(w.t.replace(/^Recruitment \d · /,""))}</button>`).join("");
 document.addEventListener("click",async e=>{
  const j=e.target.closest("[data-w]");if(j){$("#wf"+j.dataset.w).scrollIntoView({behavior:"smooth"});return}
  const b=e.target.closest("[data-dl],[data-cp]");if(!b)return;
