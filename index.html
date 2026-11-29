@@ -101,9 +101,19 @@ footer{border-top:1px solid var(--ln);padding:28px 0 48px;color:var(--mut);font-
 .imp li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--g);font:700 .9rem var(--hd);margin-bottom:10px}
 code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09);padding:2px 6px;border-radius:6px}
 .ok{color:#34d399}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--g);z-index:50;box-shadow:0 0 12px #ec4899}
+.hero>div:first-child>*{animation:rise .8s both}.hero>div:first-child>:nth-child(2){animation-delay:.1s}.hero>div:first-child>:nth-child(3){animation-delay:.2s}.hero>div:first-child>:nth-child(4){animation-delay:.3s}
+.wf{padding:26px;margin-top:22px;scroll-margin-top:150px}.wf-h{display:flex;gap:14px;align-items:center}
+.wf-n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--g);font:700 1.05rem var(--hd);box-shadow:0 8px 24px #8b5cf655}
+.wf-foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--ln)}
+.jump{position:sticky;top:74px;z-index:10;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;margin:22px 0 0;border:1px solid var(--ln);border-radius:18px;background:rgba(7,7,15,.78);backdrop-filter:blur(14px)}
+.pk{fill:#fff;filter:drop-shadow(0 0 5px #f9a8d4)}.sec[id]{scroll-margin-top:90px}
+.sec{padding-top:8px;border-top:1px solid var(--ln)}
+@media(prefers-reduced-motion:reduce){.pk{display:none}}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top"><div class="bar glass">
   <a class="logo" href="#" data-go="home"><span class="lg"></span><span data-name>Flowsef</span></a>
@@ -150,7 +160,21 @@ code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09
     </div>
   </div>
 
-  <div class="sec"><div class="glass card rv" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:1.25rem">Want to build your own?</h3><p style="margin:0">Download any of the 6 workflows. Credentials and private IDs are already removed.</p></div><button class="btn p" data-go="workflows">Get the workflows</button></div></div>
+  <div class="sec"><div class="glass card rv" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:1.25rem">Want to build your own?</h3><p style="margin:0">Download any of the 6 workflows from the Workflows tab. Credentials and private IDs are already removed.</p></div><button class="btn p" data-go="workflows">Get the workflows</button></div></div>
+<div class="sec" id="how">
+  <span class="eyebrow">How it works</span><h2 style="margin-top:14px">From a click to an answer</h2>
+  <p class="lead">Visitors never touch my computer directly. A free ngrok tunnel carries each request to n8n, which talks to Google and the AI models.</p>
+  <div class="glass scr" style="margin-top:26px" id="arch"></div>
+  <div class="g3">
+    <div class="card glass rv"><span class="num">1</span><h3>Apply</h3><p>The form is validated and de-duplicated. The CV goes to Drive, the row to a sheet.</p></div>
+    <div class="card glass rv"><span class="num">2</span><h3>Screen</h3><p>Every hour AI reads each CV, scores it, and emails an invite, a review request or a polite decline.</p></div>
+    <div class="card glass rv"><span class="num">3</span><h3>Answer</h3><p>The assistant searches policy files from Drive and answers with the source. Failures alert me by email.</p></div>
+  </div>
+</div>
+<div class="sec" id="stack">
+  <span class="eyebrow">Tech stack</span><h2 style="margin-top:14px">Built with free tools</h2>
+  <div class="g4" id="tk"></div>
+</div>
   <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 </section>
 
@@ -174,9 +198,9 @@ code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09
 
 <section class="pg" id="workflows">
   <span class="eyebrow">Under the hood</span><h2 style="margin-top:14px">The workflows, as they run</h2>
-  <p class="lead">Pick a workflow to see its flow. Download the JSON and import it straight into your own n8n.</p>
-  <div class="tabs" id="wtabs" role="tablist"></div>
-  <div class="wc glass" id="wv"></div>
+  <p class="lead">Six real workflows. Each one shows its flow, and the Download JSON button under it gives you the cleaned file to import into your own n8n.</p>
+  <div class="jump" id="wtabs"></div>
+  <div id="wv"></div>
   <div class="imp glass rv"><h3 style="font-size:1.25rem">Import in 60 seconds</h3>
     <p class="mut" style="margin:6px 0 0">Every file is cleaned: no keys, tokens, credentials, personal emails or private IDs.</p>
     <ol>
@@ -187,24 +211,11 @@ code{font:600 .85em ui-monospace,Menlo,monospace;background:rgba(255,255,255,.09
     </ol></div>
 </section>
 
-<section class="pg" id="how">
-  <span class="eyebrow">How it works</span><h2 style="margin-top:14px">From a click to an answer</h2>
-  <p class="lead">Visitors never touch my computer directly. A free ngrok tunnel carries each request to n8n, which talks to Google and the AI models.</p>
-  <div class="glass scr" style="margin-top:26px" id="arch"></div>
-  <div class="g3">
-    <div class="card glass rv"><span class="num">1</span><h3>Apply</h3><p>The form is validated and de-duplicated. The CV goes to Drive, the row to a sheet.</p></div>
-    <div class="card glass rv"><span class="num">2</span><h3>Screen</h3><p>Every hour AI reads each CV, scores it, and emails an invite, a review request or a polite decline.</p></div>
-    <div class="card glass rv"><span class="num">3</span><h3>Answer</h3><p>The assistant searches policy files from Drive and answers with the source. Failures alert me by email.</p></div>
-  </div>
-</section>
 
-<section class="pg" id="stack">
-  <span class="eyebrow">Tech stack</span><h2 style="margin-top:14px">Built with free tools</h2>
-  <div class="g4" id="tk"></div>
-</section>
 </main>
 <footer><div class="wrap"><span data-name>Flowsef</span> is a portfolio project by <span data-owner>Youssef</span>. Built with n8n, Google Workspace, Groq and Gemini.</div></footer>
 
+<script>window.WF={};/* cleaned workflow JSON goes here: WF["file.json"]={...} */</script>
 <script>
 const SITE_NAME="Flowsef",OWNER="Youssef";
 const CONFIG={n8nBase:"https://revolving-cleft-emerald.ngrok-free.dev",chat:"/webhook/5cf28b3c-665f-4406-9933-256833d1da1c/chat",applyForm:"/form/72a92bee-69e8-4c28-b07f-330b342a6745",coachForm:"/form/5e91ae14-2a34-4ecf-8337-8b0bfd26c637"};
@@ -238,7 +249,7 @@ function draw(n,e){
   const ns=n.split("|").map(s=>{const[i,l,k,c,r]=s.split(":");return{i,l,k,x:16+c*165,y:12+r*84}}),m=Object.fromEntries(ns.map(a=>[a.i,a]));
   const w=Math.max(...ns.map(a=>a.x))+156,h=Math.max(...ns.map(a=>a.y))+64;
   const ed=e.split(",").map((s,j)=>{const[a,b]=s.split(">"),A=m[a],B=m[b],x1=A.x+140,y1=A.y+24,x2=B.x,y2=B.y+24,d=Math.max(40,Math.abs(x2-x1)/2);
-    return `<path class="ed" style="animation-delay:${j*.1}s" d="M${x1} ${y1}C${x1+d} ${y1} ${x2-d} ${y2} ${x2} ${y2}"/>`}).join("");
+    const p=`M${x1} ${y1}C${x1+d} ${y1} ${x2-d} ${y2} ${x2} ${y2}`;return `<path class="ed" style="animation-delay:${j*.1}s" d="${p}"/><circle class="pk" r="3"><animateMotion dur="${2.4+j%3*.5}s" begin="${(j%5)*.4}s" repeatCount="indefinite" path="${p}"/></circle>`}).join("");
   return `<div class="cv" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${ed}</svg>${ns.map(a=>`<div class="nd" style="left:${a.x}px;top:${a.y}px;--c:${K[a.k]}"><i></i>${esc(a.l)}</div>`).join("")}</div>`;
 }
 $("#art").innerHTML=draw("f:Form:f:0:1|a:AI screen:a:1:0|s:Sheet:s:2:1|m:Email:m:3:0","f>a,a>s,s>m");
@@ -254,19 +265,21 @@ const INFO={
 "policy-loader.json":{s:"n8n start, 7 AM, or by hand",c:["Drive","Gemini"],r:["Policy folder ID"],t:"It writes to the memory key HR, the same one the chat reads."},
 "job-application-coach.json":{s:"Form submission",c:["Gemini","Groq","Gmail"],r:["Only your credentials"],t:"The proposal email is sent only when the job post contains an email address."}};
 const info=f=>{const i=INFO[f];return i?`<div class="info"><div><small>Starts with</small><span class="pill">${esc(i.s)}</span></div><div><small>Credentials</small>${i.c.map(x=>`<span class="pill cr">${esc(x)}</span>`).join("")}</div><div><small>Replace</small>${i.r.map(x=>`<span class="pill rp">${esc(x)}</span>`).join("")}</div></div><div class="tip"><b class="ok">Tip.</b> ${esc(i.t)}</div>`:""};
-let cur=0;
-function showW(i){cur=i;const w=W[i],c=w.n.split("|").length;
-  $$("#wtabs button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
-  $("#wv").innerHTML=`<h3 style="font-size:1.4rem">${esc(w.t)}</h3><div class="meta"><span class="pill">${c} nodes</span><span class="pill">${esc(w.f)}</span></div><p class="mut" style="max-width:70ch">${esc(w.d)}</p>${info(w.f)}<div class="scr" style="margin-top:18px">${draw(w.n,w.e)}</div>
-  <div class="legend">${Object.keys(K).map(k=>`<span><i style="background:${K[k]}"></i>${KN[k]}</span>`).join("")}</div>
-  <div class="row"><a class="btn p" id="dl" href="workflows/${w.f}" download aria-disabled="true">Download JSON</a><button class="btn" id="cp" disabled>Copy JSON</button><span class="mut" id="dn" style="align-self:center;font-size:.85rem"></span></div>`;
-  fetch("workflows/"+w.f,{method:"HEAD"}).then(r=>{if(!r.ok||cur!==i)throw 0;$("#dl").removeAttribute("aria-disabled");$("#cp").disabled=false;$("#cp").onclick=async()=>{const t=await (await fetch("workflows/"+w.f)).text();await navigator.clipboard.writeText(t);$("#dn").textContent="Copied. Paste it on the n8n canvas."}}).catch(()=>{if(cur===i)$("#dn").textContent="Not uploaded yet. Put the file in the workflows folder."});
-}
-$("#wtabs").innerHTML=W.map((w,i)=>`<button role="tab" data-w="${i}">${esc(w.t.split(" · ")[0]==="Recruitment 1"?"Intake":w.t.split(" · ")[1]||w.t)}</button>`).join("");
-$("#wtabs").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)showW(+b.dataset.w)});
-W[0].t=W[0].t;showW(0);
+const getJSON=async f=>{if(WF[f])return JSON.stringify(WF[f],null,2);const r=await fetch("workflows/"+f);if(!r.ok)throw 0;return r.text()};
+const card=(w,i)=>`<article class="wf glass rv" id="wf${i}"><div class="wf-h"><span class="wf-n">${i+1}</span><div><h3 style="font-size:1.35rem;margin:0">${esc(w.t)}</h3><div class="meta" style="margin:8px 0 0"><span class="pill">${w.n.split("|").length} nodes</span><span class="pill">${esc(w.f)}</span></div></div></div><p class="mut" style="max-width:70ch;margin:14px 0 0">${esc(w.d)}</p>${info(w.f)}<div class="scr" style="margin-top:18px">${draw(w.n,w.e)}</div><div class="legend">${Object.keys(K).map(k=>`<span><i style="background:${K[k]}"></i>${KN[k]}</span>`).join("")}</div><div class="wf-foot"><button class="btn p" data-dl="${i}">Download JSON</button><button class="btn" data-cp="${i}">Copy JSON</button><span class="mut dn" style="font-size:.85rem"></span></div></article>`;
+$("#wv").innerHTML=W.map(card).join("");
+$("#wtabs").innerHTML=W.map((w,i)=>`<button class="chip" data-w="${i}">${i+1}. ${esc(w.t.replace(/^Recruitment \d · /,""))}</button>`).join("");
+document.addEventListener("click",async e=>{
+ const j=e.target.closest("[data-w]");if(j){$("#wf"+j.dataset.w).scrollIntoView({behavior:"smooth"});return}
+ const b=e.target.closest("[data-dl],[data-cp]");if(!b)return;
+ const dl=b.dataset.dl!==undefined,w=W[dl?b.dataset.dl:b.dataset.cp],n=b.parentElement.querySelector(".dn");
+ try{const t=await getJSON(w.f);
+  if(dl){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=w.f;a.click();n.textContent="Downloaded "+w.f}
+  else{await navigator.clipboard.writeText(t);n.textContent="Copied. Paste it on the n8n canvas."}}
+ catch(x){n.textContent="This file is not on the site yet."}});
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=scrollY/Math.max(1,h.scrollHeight-innerHeight)*100+"%"},{passive:true});
 
-const PG=[["home","Home"],["live","Live Demo"],["workflows","Workflows"],["how","How it works"],["stack","Tech Stack"]];
+const PG=[["home","Home"],["live","Live Demo"],["workflows","Workflows"]];
 $("#nav").innerHTML=PG.map(([k,l])=>`<button role="tab" data-go="${k}">${l}</button>`).join("");
 function go(k){$$(".pg").forEach(s=>s.classList.toggle("on",s.id===k));$$("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===k));scrollTo(0,0);
   if(k==="home")$$("[data-n]").forEach(el=>{const to=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)})}
